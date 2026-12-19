@@ -22,7 +22,7 @@ Page({
     const users = wx.getStorageSync('users') || {};
     if (users[username] && users[username].password === password) {
       wx.setStorageSync('currentUser', username);
-      wx.switchTab ? wx.switchTab({ url: '/pages/index/index' }) : wx.redirectTo({ url: '/pages/index/index' });
+      wx.redirectTo({ url: '/pages/index/index' });
     } else {
       wx.showToast({ title: '用户名或密码错误', icon: 'none' });
     }
