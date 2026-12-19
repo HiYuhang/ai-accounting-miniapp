@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>AI 记账</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>💰 AI 记账</h1>
+      <div class="summary" id="summary">
+        <div>本月支出: <span id="monthExpense">0</span></div>
+        <div>本月收入: <span id="monthIncome">0</span></div>
+      </div>
+    </header>
+
+    <div class="input-section">
+      <input type="text" id="input" placeholder="例如：今天中午吃饭花了 35 元" autocomplete="off">
+      <button id="addBtn">记一笔</button>
+    </div>
+
+    <div class="list" id="list"></div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
