@@ -1,0 +1,37 @@
+<view class="container">
+  <view class="header">
+    <view class="welcome">你好，{{currentUser}}</view>
+    <view class="summary">
+      <view class="sum-item">
+        <text class="label">本月支出</text>
+        <text class="value expense">{{monthExpense}}</text>
+      </view>
+      <view class="sum-item">
+        <text class="label">本月收入</text>
+        <text class="value income">{{monthIncome}}</text>
+      </view>
+    </view>
+    <button class="logout" size="mini" bindtap="logout">退出</button>
+  </view>
+
+  <view class="input-box">
+    <input class="input" placeholder="例如：今天中午吃饭花了 35 元" value="{{inputText}}" bindinput="onInput" bindconfirm="addRecord" />
+    <button class="add-btn" bindtap="addRecord">记一笔</button>
+  </view>
+
+  <view class="list">
+    <block wx:if="{{transactions.length === 0}}">
+      <view class="empty">还没有记录，快去记一笔吧～</view>
+    </block>
+    <block wx:for="{{transactions}}" wx:key="id">
+      <view class="item">
+        <view class="item-left">
+          <view class="desc">{{item.description}}</view>
+          <view class="meta">{{item.date}} · {{item.category}}</view>
+        </view>
+        <view class="amount {{item.type}}">{{item.type === 'expense' ? '-' : '+'}}{{item.amount}}</view>
+        <view class="del" catchtap="deleteRecord" data-id="{{item.id}}">×</view>
+      </view>
+    </block>
+  </view>
+</view>
